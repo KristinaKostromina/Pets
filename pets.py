@@ -18,25 +18,31 @@ class Pet():
 
     def feed(self):
         if self.hunger > 0:
-            self.hunger -= 2
+            self.hunger -= 3
             if self.hunger < 0:
                 self.hunger = 0
+                self.happiness -= 1
+                self.clear -= 1
+                self.energy -= 2
             print(f"{self.name} покушал.")
         else:
             print(f"{self.name} не голоден.")
 
     def washing(self):
         if self.clear > 0:
-            self.clear += 2
+            self.clear += 3
             if self.clear < 0:
                 self.clear = 0
+                self.energy -= 1
+                self.happiness -= 1
+                self.feed += 1
             print(f"{self.name} помылся.")
         else:
             print(f"{self.name} не грязный.")
 
     def walk(self):
         if self.energy >= 2:
-            self.happiness += 2
+            self.happiness += 3
             self.hunger += 1
             self.energy -= 2
             self.age += 1
@@ -44,15 +50,15 @@ class Pet():
             print(f"{self.name} погулял.")
         else:
             print(f"{self.name} устал.")
-        
+       
     def rest(self):
         self.energy += 2
         if self.energy > 10:
             self.energy = 10
             self.age += 1
-            self.clear -= 1
-            self.happiness -= 1
-            self.hunger += 1
+            self.clear -= 2
+            self.happiness -= 2
+            self.hunger += 2
         print(f"{self.name} отдохнул.")
         
 
@@ -97,7 +103,7 @@ while True:
             print("Сначала добавьте питомца.")
         else:
             for i in range(len(pets)):
-                print(f"{i + 1}. {pets.name}")
+                print(f"{i + 1}. {pets[i].name}")
 
             index = int(input("Выберите номер: ")) - 1
 
